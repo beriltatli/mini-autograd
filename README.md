@@ -1,5 +1,30 @@
 # mini-autograd
 
+<div align="center">
+
+![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/core-NumPy_only-013243?logo=numpy&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-92-2ea44f?logo=pytest&logoColor=white)
+![Checked against](https://img.shields.io/badge/gradients_vs_PyTorch-1e--10-EE4C2C?logo=pytorch&logoColor=white)
+![Primitives](https://img.shields.io/badge/primitive_ops-5-6f42c1)
+
+**▶ Live visualizer: [beriltatli.github.io/mini-autograd](https://beriltatli.github.io/mini-autograd/)**
+
+<img src="docs/backward-graph.png" alt="Interactive view of one layer's backward pass: tensors as nodes, gradients filled in step by step" width="820">
+
+<sub>The backward pass of <code>x @ W + b → relu → squared error</code>, one reverse-sweep step at a time.</sub>
+
+</div>
+
+```mermaid
+flowchart LR
+    A["Forward pass<br/>record each op as a node"] --> B["Topological sort<br/>of the graph"]
+    B --> C["Reverse sweep<br/>apply each op's local gradient"]
+    C --> D["Accumulate gradients<br/>(+ reverse broadcasting)"]
+    D --> E["Release the graph"]
+```
+
+
 A reverse-mode automatic differentiation engine written in NumPy, together with
 a visualiser that draws what the engine does.
 
@@ -92,6 +117,12 @@ itself out of ReLU kinks. Final training MSE is about 0.003.
 Open `index.html` for the written walkthrough; it links to both generated
 pages. The same three files are published with GitHub Pages from the repository
 root, so `index.html` is the site's landing page.
+
+## Training on five primitives
+
+<div align="center">
+<img src="docs/training.png" alt="Loss and gradient-norm curves of a 48-unit ReLU network trained only with mini_autograd" width="820">
+</div>
 
 ## Testing
 
